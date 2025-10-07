@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumen Supervisi Akademik - SMK Negeri 1 Purbalingga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a4b8c;
+            --secondary: #f39c12;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --accent: #e8f4fc;
+            --pattern: rgba(26, 75, 140, 0.05);
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--pattern) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, var(--pattern) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+        .page-header { text-align: center; margin-bottom: 2.5rem; }
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .page-title::after {
+            content: ""; position: absolute; bottom: -10px; left: 50%;
+            transform: translateX(-50%); width: 100px; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .card {
+            background-color: white; border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow); padding: 2rem;
+            margin-bottom: 2rem; position: relative; overflow: hidden;
+        }
+        
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 2rem; padding-bottom: 1rem;
+            border-bottom: 1px solid #eaeaea; position: relative; z-index: 1;
+        }
+        .card-title { font-size: 1.6rem; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 0.75rem; }
+        .card-title i { color: var(--secondary); font-size: 1.4rem; }
+        
+        .btn {
+            padding: 0.7rem 1.3rem; border: none; border-radius: 8px; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 0.6rem;
+            transition: var(--transition); font-size: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), #2a5ba0); color: white; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(26, 75, 140, 0.3); }
+        .btn-secondary { background: linear-gradient(135deg, #6c757d, #5a6268); color: white; }
+        .btn-secondary:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(108, 117, 125, 0.3); }
+        .btn-success { background: linear-gradient(135deg, #28a745, #218838); color: white; }
+        .btn-success:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3); }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark); font-size: 0.95rem; }
+        .form-control { width: 100%; padding: 0.85rem 1rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: var(--transition); background-color: #fff; }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26, 75, 140, 0.1); }
+        .form-control[readonly] { background-color: #e9ecef; }
+        
+        .supervision-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.95rem; }
+        .supervision-table th, .supervision-table td { border: 1px solid #dee2e6; padding: 0.75rem; text-align: left; vertical-align: top;}
+        .supervision-table thead th { background-color: var(--primary); color: white; text-align: center; vertical-align: middle; }
+        .supervision-table .score-cell { text-align: center; vertical-align: middle; }
+        .supervision-table .score-cell input { cursor: pointer; }
+        .supervision-table .ket-cell input { width: 100%; }
+        .supervision-table tbody td { vertical-align: middle; }
+
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; padding: 1.5rem; background: var(--light); border-radius: 8px;}
+        .result-box { text-align: center; }
+        .result-box .value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+        .result-box .label { font-size: 1rem; color: #6c757d; }
+
+        .signature-section { margin-top: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .signature-box { text-align: center; }
+        .signature-title { min-height: 3.2em; }
+        .signature-line { border-bottom: 1px solid #000; height: 1px; margin: 4rem auto 0.5rem; }
+        .signature-name { font-weight: 600; }
+        .signature-nip { font-size: 0.9rem; color: #555; }
+
+        #loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 255, 255, 0.7);
+            display: none; justify-content: center; align-items: center;
+            z-index: 9999; flex-direction: column; gap: 1rem;
+        }
+        #loading-overlay p { font-weight: 600; color: var(--primary); }
+        .spinner {
+            border: 4px solid #f3f3f3; border-top: 4px solid var(--primary);
+            border-radius: 50%; width: 40px; height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media print {
+            body { background: none; }
+            .no-print { display: none !important; }
+            .card { box-shadow: none; border: 1px solid #ddd; }
+            .container { padding: 0; }
+        }
+        @media (max-width: 768px) {
+            .card-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .signature-section { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Menyimpan data...</p>
+    </div>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Instrumen Supervisi Akademik</h1>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-chalkboard-teacher"></i> Formulir Supervisi</h2>
+                <button class="btn btn-primary no-print" onclick="window.print()"><i class="fas fa-print"></i> Cetak</button>
+            </div>
+            
+            <form id="supervisionForm">
+                 <!-- Bagian Identitas -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="school-name">Nama Sekolah</label>
+                        <input type="text" class="form-control" id="school-name" value="SMK Negeri 1 Purbalingga" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="evaluated-teacher-name">Nama Guru yang Dinilai</label>
+                        <select class="form-control" id="evaluated-teacher-name" required></select>
+                    </div>
+                     <div class="form-group">
+                        <label class="form-label" for="evaluated-teacher-nip">NIP</label>
+                        <input type="text" class="form-control" id="evaluated-teacher-nip" readonly>
+                    </div>
+                     <div class="form-group">
+                        <label class="form-label" for="subject">Mata Pelajaran</label>
+                        <input type="text" class="form-control" id="subject" required>
+                    </div>
+                     <div class="form-group">
+                        <label class="form-label" for="class-semester">Kelas / Semester</label>
+                        <input type="text" class="form-control" id="class-semester" placeholder="Contoh: XI RPL / Gasal" required>
+                    </div>
+                     <div class="form-group">
+                        <label class="form-label" for="supervisor-name">Supervisor (Penilai)</label>
+                        <select class="form-control" id="supervisor-name" required></select>
+                    </div>
+                     <div class="form-group">
+                        <label class="form-label" for="supervisor-nip">NIP Supervisor</label>
+                        <input type="text" class="form-control" id="supervisor-nip" readonly>
+                    </div>
+                </div>
+
+                <!-- Tabel Instrumen -->
+                <table class="supervision-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">No</th>
+                            <th style="width: 25%;">Aspek yang Diteliti</th>
+                            <th style="width: 30%;">Komponen</th>
+                            <th style="width: 5%;">0</th>
+                            <th style="width: 5%;">1</th>
+                            <th style="width: 5%;">2</th>
+                            <th style="width: 25%;">Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="instrument-body">
+                        <!-- Items will be injected by JavaScript -->
+                    </tbody>
+                </table>
+                
+                <!-- Hasil Akhir -->
+                <div style="margin-top: 2rem;">
+                    <h3 style="font-size: 1.2rem; font-weight: 600; color: var(--primary); margin-bottom: 1rem;">Hasil Akhir Supervisi</h3>
+                     <div class="results-grid">
+                        <div class="result-box">
+                            <div id="total-score" class="value">0</div>
+                            <div class="label">Total Skor Perolehan</div>
+                        </div>
+                        <div class="result-box">
+                            <div id="max-score" class="value">0</div>
+                            <div class="label">Skor Maksimum</div>
+                        </div>
+                        <div class="result-box">
+                            <div id="final-grade" class="value">0.00</div>
+                            <div class="label">Nilai Akhir</div>
+                        </div>
+                         <div class="result-box">
+                            <div id="predicate" class="value">-</div>
+                            <div class="label">Predikat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group no-print" style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Laporan</button>
+                    <button type="button" id="calculate-button" class="btn btn-success"><i class="fas fa-calculator"></i> Hitung Nilai</button>
+                    <button type="reset" id="reset-button" class="btn btn-secondary"><i class="fas fa-sync"></i> Reset Form</button>
+                </div>
+            </form>
+
+             <!-- Tanda Tangan -->
+            <div class="signature-section">
+                <div class="signature-box">
+                    <div class="signature-title"><p>Guru yang Dinilai,</p></div>
+                    <div class="signature-line"></div>
+                    <p class="signature-name" id="evaluated-teacher-signature">........................................</p>
+                    <p class="signature-nip" id="evaluated-teacher-nip-signature">NIP. ........................................</p>
+                </div>
+                <div class="signature-box">
+                    <div class="signature-title"><p>Supervisor,</p></div>
+                    <div class="signature-line"></div>
+                    <p class="signature-name" id="supervisor-signature">........................................</p>
+                    <p class="signature-nip" id="supervisor-nip-signature">NIP. ........................................</p>
+                </div>
+            </div>
+            <div class="signature-section" style="margin-top: 2rem;">
+                 <div class="signature-box">
+                    <div class="signature-title"><p>Mengetahui,</p><p>Kepala SMK N 1 Purbalingga</p></div>
+                    <div class="signature-line"></div>
+                    <p class="signature-name">Maryono, S.Pd., M.Si.</p>
+                    <p class="signature-nip">NIP. 19660701 200012 1 002</p>
+                </div>
+                 <div class="signature-box">
+                    <div class="signature-title"><p>Menyetujui,</p><p>Waka Kurikulum</p></div>
+                    <div class="signature-line"></div>
+                    <p class="signature-name">Satyo Nugroho, S.Kom.</p>
+                    <p class="signature-nip">NIP. 19780714 200903 1 006</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- URL SCRIPT GOOGLE ---
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbysdXuiPj9eertZ7S1a82AesxLod1KdzX7zP-m4PvoJvdz7oX8-uHB7xCFXoi9iViZF/exec';
+
+        // --- DATA ---
+        const teacherData = {
+            "Dra. Sri Mularsih": "196706201994122001", "Drs. Fiva Widiarto": "196510231996011002", "Wahyu Budi Susapti, S.Pd, MM.": "197207291997022002",
+            "Marwoto, S.Pd, S.Kom": "196904082000121001", "Sri Endah Swarastuti, S.Pd": "197407022003122004", "Dra. Cukat Budi Rahayu": "196901121994032010",
+            "Dra. Diah Ayu Supriyanti": "196603261994122004", "Justina Trirahaju Leksanawati, S.Pd., M.Si.": "197104162003122006", "Sri Wahyuni, S.Pd": "197008022002122004",
+            "Dwi Agus Tri M.M., S.Pd": "197102232002122004", "Sumardi, S.Pd., S.Kom": "197305272003121002", "Agung Pamuji, S.Pd": "197402132005011008",
+            "Retnowati, S.Pd": "197303272005012009", "Tony Eka Martin Wibowo, S.Si.": "197912092005011004", "Nur Romlah, S.Pd": "197509082008012008",
+            "Deddy Suwito, S.Kom": "197209022006041013", "Agus Wuryanto, S.Pd": "197503222006041002", "Tri Puji Utami, S.Kom": "198304252009032009",
+            "Puji Pertiwi Sayekti, S.Pd": "196805102005012011", "Nur Fajriyahti, S.Pd.": "197005212007012014", "Srirahayu, S.Pd.": "197408042008012009",
+            "Romidin, S.Pd": "197505052008011021", "Teguh Cahyono, S.Pd.": "198110232006041010", "Seto Eko Purwanto, S.Si": "197804232010011009",
+            "Nelly Amaliyah, S.Psi": "197907032010012019", "Satyo Nugroho, S.Kom.": "197807142009031006", "Suratno, S.Pd": "198409032010011012",
+            "Vektor Realita Aditopo, S.Pd": "198603312011011003", "Adi Setiawan, S.Pd.": "199012292014021001", "Galih Tyas Anjari, S.Pd.": "199201212014022001",
+            "Deti Lestiyorini, S.Pd.": "198912142014022001", "Mahzun, S.Pd I": "197601072008011009", "Sugeng Pitoyo, S.Pd.": "197311032008011002",
+            "Asriyatun, S.Pd": "199208262020122009", "Nur Laeli, S.Pd": "199704112020122011", "Sepudin Zupri, S.Kom": "197010222022211001",
+            "Arif Nurokhman, S.Pd": "198010172022211002", "Elis Sugiarti, S.Pd.": "198503072022212028", "Sudiyarti, S.Pd": "198511182022212012",
+            "Otiah, S.Pd.": "198802242022212013", "Novaristya Widyasmara Pamungkas, S.Pd": "198811042022211004", "Menik Yuni Hartini, S.Pd.": "198906292022212008",
+            "Baiq Nur Aisyah, S.Pd.": "198909222022212005", "Sulistiono, S.Pd.": "199112202022211007", "Isria Rizqona Firdausyi, S.Pd.": "199201312022212011",
+            "Hindun Fatmawati, S.Pd.": "199210042022212007", "Ana Nurlatifah, S.Pd.": "199304032022212014", "Dwi Inayah Rahmawati, M.Pd.": "199311282022212011",
+            "Danu Dwi Jatmiko, S.Pd.": "199401192022211003", "Restu Afri Widhi Hastutiningsih, S.Pd.": "199604032022212009", "Nining Setiani, S.Pd.": "199610102022212008",
+            "Kukuh Pribadi, S.Pd.": "198610232022211006", "Yekti Apriyoni, S.Pd.": "197804272023212002", "Novita Adhimurti, S.Pd.": "197811142023212001",
+            "Khamsyatun Yudiana, S.Pd.I.": "198207132023212011", "Nanang Cahyana, S.Pd.Ing.": "198603172023211003", "Waskito Ismu Hastomo, S.Pd.": "198606092023211007",
+            "Lely Erawati, S.Pd.": "198708212023212018", "Septian Endro Laksono, S.Pd.": "199009052023211004", "Firmanika Rozaqi, S.Pd.": "199104242023212024",
+            "Devi Artati, S.Pd.": "199210112023212020", "Soviatun Khasanah, S.Pd.": "199606302023212006", "Miftah Iskandar, S.Pd.": "198512112023211006",
+            "Dista Puspitasari Adi, S.Pd.": "198603182024212004", "Rita Wijiarti, S.Pd.": "199410172024212021", "Safa Aulia Astri, S.Sos": "199607212024212021",
+            "Agus Sutono, S.Pd.": "197406182025211007", "Yanti Karadina, S.Pd.": "197512172025212006", "Widia Sukaesih, S.E.": "197810082025212008",
+            "Triyanto, S.Pd.": "198411252025211021", "Inayatul Munawaroh, S.Pd.": "199301062025212023", "Danu Setio Aji, S.Pd.": "199310162025211021",
+            "Hera Dwi Suryandari, S.Pd.": "199312262025212012", "Slamet Suparman, S.Pd.": "-", "Devi Dwi Wahyuni, S.Pd.": "-", "Muhammad Idris Afandi, S.S., M.Pd.": "-"
+        };
+
+        const instrumentItems = [
+            { aspect: "IDENTITAS MODUL", items: ["1. Nama Sekolah", "2. Nama Guru", "3. Nama Mata Pelajaran", "4. Elemen", "5. Fase/Kelas / Semester", "6. Alokasi Waktu", "7. Tahun Pelajaran"] },
+            { aspect: "IDENTIFIKASI MURID", items: ["Mencantumkan Kondisi Kemampuan Murid Sebelum Kegiatan Pembelajaran", "Mencantumkan Bahwa Murid Mengetahui Materi Prasyarat"] },
+            { aspect: "IDENTIFIKASI MATERI", items: ["Mencantumkan Karakteristik Materi"] },
+            { aspect: "DIMENSI PROFIL LULUSAN", items: ["Mencantumkan Dimensi Profil Lulusan"] },
+            { aspect: "CAPAIAN PEMBELAJARAN", items: ["Mencantumkan Capaian Pembelajaran di akhir Fase"] },
+            { aspect: "LINTAS DISIPLIN ILMU", items: ["Mencantumkan mata pelajaran yang terkait dengan materi."] },
+            { aspect: "TUJUAN PEMBELAJARAN", items: ["Mencantumkan Tujuan yang Akan Dicapai saat Pembelajaran"] },
+            { aspect: "TOPIK PEMBELAJARAN", items: ["Mencantumkan Topik Pembelajaran"] },
+            { aspect: "PRAKTIK PEDAGOGIS", items: ["Menggambarkan model pembelajaran.", "Mencantumkan strategi pembelajaran.", "Mencantumkan Metode Pembelajaran."] },
+            { aspect: "KEMITRAAN PEMBELAJARAN", items: ["Kemitraan yang dilibatkan dalam kegiatan pembelajaran"] },
+            { aspect: "LINGKUNGAN PEMBELAJARAN", items: ["Mencantumkan ruang yang digunakan dalam kegiatan pembelajaran."] },
+            { aspect: "PEMANFAATAN DIGITAL", items: ["Media digital yang digunakan dalam kegiatan pembelajaran"] },
+            { aspect: "LANGKAH PEMBELAJARAN", items: ["Mencantumkan 3 prinsip pembelajaran mendalam.", "Mencantumkan 3 pengalaman belajar murid"] },
+            { aspect: "REFLEKSI PESERTA DIDIK", items: ["Mencantumkan Refleksi Peserta didik"] },
+            { aspect: "REFLEKSI GURU", items: ["Mencantumkan refleksi Guru"] },
+            { aspect: "LEMBAR KERJA", items: ["Mencantumkan Lembar Kerja"] },
+            { aspect: "ASESMEN AWAL PEMBELAJARAN", items: ["Mencantumkan Penilaian sebelum pembelajaran (sikap / afektif dan atau kemampuan awal)."] },
+            { aspect: "ASESMEN FORMATIF", items: ["Mencantumkan Penilaian selama proses pembelajaran"] },
+            { aspect: "ASESMEN SUMATIF", items: ["Mencantumkan Penilaian akhir pembelajaran"] }
+        ];
+
+        // --- ELEMENTS ---
+        const form = document.getElementById('supervisionForm');
+        const evaluatedTeacherSelect = document.getElementById('evaluated-teacher-name');
+        const evaluatedTeacherNipInput = document.getElementById('evaluated-teacher-nip');
+        const supervisorSelect = document.getElementById('supervisor-name');
+        const supervisorNipInput = document.getElementById('supervisor-nip');
+        const instrumentBody = document.getElementById('instrument-body');
+        const calculateButton = document.getElementById('calculate-button');
+        const loadingOverlay = document.getElementById('loading-overlay');
+
+        // --- FUNCTIONS ---
+        function populateTeacherDropdowns() {
+            const defaultOption = '<option value="">-- Pilih Nama --</option>';
+            evaluatedTeacherSelect.innerHTML = defaultOption;
+            supervisorSelect.innerHTML = defaultOption;
+            const teacherNames = Object.keys(teacherData).sort();
+            teacherNames.forEach(name => {
+                evaluatedTeacherSelect.add(new Option(name, name));
+                supervisorSelect.add(new Option(name, name));
+            });
+        }
+
+        function populateInstrumentTable() {
+            let html = '';
+            let totalComponents = 0;
+            instrumentItems.forEach((group, groupIndex) => {
+                group.items.forEach((itemText, itemIndex) => {
+                    totalComponents++;
+                    const name = `score_${totalComponents}`;
+                    html += `
+                        <tr>
+                            ${itemIndex === 0 ? `<td rowspan="${group.items.length}" style="text-align: center;">${groupIndex + 1}</td>` : ''}
+                            ${itemIndex === 0 ? `<td rowspan="${group.items.length}">${group.aspect}</td>` : ''}
+                            <td>${itemText}</td>
+                            <td class="score-cell"><input type="radio" name="${name}" value="0" required></td>
+                            <td class="score-cell"><input type="radio" name="${name}" value="1"></td>
+                            <td class="score-cell"><input type="radio" name="${name}" value="2"></td>
+                            <td class="ket-cell"><input type="text" class="form-control ket-input" id="keterangan-${totalComponents}" placeholder="Catatan..."></td>
+                        </tr>
+                    `;
+                });
+            });
+            instrumentBody.innerHTML = html;
+            document.getElementById('max-score').textContent = totalComponents * 2;
+        }
+
+        function updateNip(sourceSelect, targetInput, targetSignatureName, targetSignatureNip) {
+            const selectedName = sourceSelect.value;
+            const nip = teacherData[selectedName] || '';
+            targetInput.value = nip;
+            document.getElementById(targetSignatureName).textContent = selectedName || '........................................';
+            document.getElementById(targetSignatureNip).textContent = `NIP. ${nip || '........................................'}`;
+        }
+        
+        function calculateResults() {
+            let totalScore = 0;
+            const radioGroups = instrumentBody.querySelectorAll('input[type="radio"][value="0"]');
+            const componentCount = radioGroups.length;
+
+            for (let i = 1; i <= componentCount; i++) {
+                const selectedRadio = document.querySelector(`input[name="score_${i}"]:checked`);
+                if (selectedRadio) {
+                    totalScore += parseInt(selectedRadio.value);
+                } else {
+                    alert('Mohon lengkapi semua penilaian (pilih skor 0, 1, atau 2 untuk setiap komponen).');
+                    return false; // Calculation failed
+                }
+            }
+            
+            const maxScore = componentCount * 2;
+            const finalGrade = maxScore > 0 ? ((totalScore / maxScore) * 100) : 0;
+            
+            document.getElementById('total-score').textContent = totalScore;
+            document.getElementById('final-grade').textContent = finalGrade.toFixed(2);
+            
+            let predicate = '-';
+            if (finalGrade >= 88) predicate = 'AB (Amat Baik)';
+            else if (finalGrade >= 75) predicate = 'B (Baik)';
+            else if (finalGrade >= 62) predicate = 'C (Cukup)';
+            else if (finalGrade >= 49) predicate = 'K (Kurang)';
+            else predicate = 'AK (Amat Kurang)';
+
+            document.getElementById('predicate').textContent = predicate;
+            return true; // Calculation successful
+        }
+        
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            if (!calculateResults()) {
+                return; // Stop submission if calculation fails or form is incomplete
+            }
+
+            loadingOverlay.style.display = 'flex';
+
+            const formData = new FormData();
+            formData.append('Tanggal', new Date().toLocaleString('id-ID'));
+            formData.append('NamaSekolah', document.getElementById('school-name').value);
+            formData.append('GuruDinilai', evaluatedTeacherSelect.value);
+            formData.append('NIPGuru', evaluatedTeacherNipInput.value);
+            formData.append('Mapel', document.getElementById('subject').value);
+            formData.append('KelasSemester', document.getElementById('class-semester').value);
+            formData.append('Supervisor', supervisorSelect.value);
+            formData.append('NIPSupervisor', supervisorNipInput.value);
+            formData.append('TotalSkor', document.getElementById('total-score').textContent);
+            formData.append('NilaiAkhir', document.getElementById('final-grade').textContent);
+            formData.append('Predikat', document.getElementById('predicate').textContent);
+
+            const componentCount = instrumentBody.querySelectorAll('input[type="radio"][value="0"]').length;
+            for (let i = 1; i <= componentCount; i++) {
+                formData.append(`Keterangan${i}`, document.getElementById(`keterangan-${i}`).value);
+            }
+            
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                loadingOverlay.style.display = 'none';
+                if(data.result === 'success') {
+                    alert('Data berhasil disimpan ke Google Sheet!');
+                    form.reset();
+                } else {
+                    throw new Error(data.message || 'Terjadi kesalahan yang tidak diketahui.');
+                }
+            })
+            .catch(error => {
+                loadingOverlay.style.display = 'none';
+                console.error('Error!', error);
+                alert('Gagal menyimpan data. Cek konsol untuk detailnya.');
+            });
+        }
+
+        // --- EVENT LISTENERS ---
+        evaluatedTeacherSelect.addEventListener('change', () => updateNip(evaluatedTeacherSelect, evaluatedTeacherNipInput, 'evaluated-teacher-signature', 'evaluated-teacher-nip-signature'));
+        supervisorSelect.addEventListener('change', () => updateNip(supervisorSelect, supervisorNipInput, 'supervisor-signature', 'supervisor-nip-signature'));
+        calculateButton.addEventListener('click', calculateResults);
+        form.addEventListener('submit', handleFormSubmit);
+        
+        form.addEventListener('reset', () => {
+            setTimeout(() => {
+                updateNip(evaluatedTeacherSelect, evaluatedTeacherNipInput, 'evaluated-teacher-signature', 'evaluated-teacher-nip-signature');
+                updateNip(supervisorSelect, supervisorNipInput, 'supervisor-signature', 'supervisor-nip-signature');
+                document.getElementById('total-score').textContent = '0';
+                document.getElementById('final-grade').textContent = '0.00';
+                document.getElementById('predicate').textContent = '-';
+            }, 0);
+        });
+
+        // --- INITIALIZATION ---
+        populateTeacherDropdowns();
+        populateInstrumentTable();
+    });
+    </script>
+</body>
+</html>
+
